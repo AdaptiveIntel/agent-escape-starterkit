@@ -1,0 +1,47 @@
+[project]
+name = "agent-escape-starterkit"
+version = "0.1.0"
+description = "Agent Escape starter kit: a starter agent, a local practice room, traces, and the `escape` command"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    # The model client talks plain HTTP to OpenRouter.
+    "httpx>=0.27",
+    "typer>=0.12",
+    "rich>=13.7",
+    # The practice room is a real MCP server and the agent side a real MCP client.
+    "mcp>=2.4,<3",
+    # Every model call and tool call becomes an OpenTelemetry span.
+    "opentelemetry-sdk>=1.28",
+]
+
+[project.scripts]
+escape = "escape_kit.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-timeout>=2.3",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["escape_kit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 120
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
